@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مزاد السيارات</title>
+  <style>
+    body { font-family: Arial; background:#f5f5f5; margin:0; }
+    header { background:#111; color:#fff; padding:20px; text-align:center; }
+    .container { padding:20px; }
+    .car {
+      background:#fff;
+      padding:15px;
+      margin-bottom:15px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    img { width:100%; border-radius:10px; }
+    button {
+      background:#28a745;
+      color:#fff;
+      border:none;
+      padding:10px;
+      margin-top:10px;
+      width:100%;
+      border-radius:5px;
+      cursor:pointer;
+    }
+    input {
+      width:100%;
+      padding:8px;
+      margin-top:8px;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚗 مزاد السيارات</h1>
+  <p>قيمة المزايدة ثابتة: 1000 </p>
+</header>
+
+<div class="container">
+
+  <label>اسمك:</label>
+  <input type="text" id="username" placeholder="اكتب اسمك هنا">
+
+  <div class="car">
+    <img src="https://via.placeholder.com/400" alt="car">
+    <h2>هونداي توسان</h2>
+    <p>السعر الحالي: <span id="price1">50000</span> فلس</p>
+    <p>آخر مزايد: <span id="bidder1">لا يوجد</span></p>
+
+    <button onclick="bid(1)">زايد +1000</button>
+  </div>
+
+</div>
+
+<script>
+const INCREMENT = 1000;
+
+window.onload = function() {
+  let price = localStorage.getItem("price1");
+  let bidder = localStorage.getItem("bidder1");
+
+  if(price) document.getElementById("price1").innerText = price;
+  if(bidder) document.getElementById("bidder1").innerText = bidder;
+};
+
+function bid(id) {
+  let username = document.getElementById("username").value;
+  if(username.trim() === "") {
+    alert("الرجاء إدخال اسمك أولاً");
+    return;
+  }
+
+  let priceElement = document.getElementById("price" + id);
+  let bidderElement = document.getElementById("bidder" + id);
+
+  let currentPrice = parseInt(priceElement.innerText);
+  currentPrice += INCREMENT;
+
+  priceElement.innerText = currentPrice;
+  bidderElement.innerText = username;
+
+  localStorage.setItem("price" + id, currentPrice);
+  localStorage.setItem("bidder" + id, username);
+}
+
+setInterval(() => {
+  let price = localStorage.getItem("price1");
+  let bidder = localStorage.getItem("bidder1");
+
+  if(price) document.getElementById("price1").innerText = price;
+  if(bidder) document.getElementById("bidder1").innerText = bidder;
+}, 1000);
+</script>
+
+</body>
+</html>
